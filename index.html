@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, black, #8b0000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: gold;
+      text-align: center;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px red;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 25px;
+    }
+    button {
+      background: gold;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      color: black;
+      font-weight: bold;
+    }
+    button:hover {
+      background: red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="content">
+    <h1>Hey… can I ask you something important? 🥺</h1>
+    <button onclick="nextSlide()">Yes bby 💕</button>
+    <button onclick="nextSlide()">Ofc yes bby ❤️</button>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        text: "You make my bad days better 🖤",
+        button: "Next ➜"
+      },
+      {
+        text: "You make my smiles real ❤️",
+        button: "Next ➜"
+      },
+      {
+        text: "So I was wondering…… 🥺✨",
+        button: "Next ➜"
+      },
+      {
+        text: "Will you be mineee? 💍❤️",
+        buttons: ["Yessss 😘", "Yesssss 🥰"]
+      },
+      {
+        text: "Happy Propose Dayyyy Punnu 💋💖",
+        end: true
+      }
+    ];
+
+    let index = 0;
+
+    function nextSlide() {
+      index++;
+      const content = document.getElementById("content");
+
+      if (slides[index].end) {
+        content.innerHTML = `<h1>${slides[index].text}</h1>`;
+        return;
+      }
+
+      if (slides[index].buttons) {
+        content.innerHTML = `
+          <h1>${slides[index].text}</h1>
+          <button onclick="nextSlide()">${slides[index].buttons[0]}</button>
+          <button onclick="nextSlide()">${slides[index].buttons[1]}</button>
+        `;
+      } else {
+        content.innerHTML = `
+          <h1>${slides[index].text}</h1>
+          <button onclick="nextSlide()">${slides[index].button}</button>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
